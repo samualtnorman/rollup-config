@@ -57,8 +57,8 @@ importers:
         version: 4.0.0(prettier@3.3.3)(rollup@4.40.2)
     devDependencies:
       '@samual/previous-rollup-config':
-        specifier: npm:@samual/rollup-config@0.1.3-858c2de
-        version: '@samual/rollup-config@0.1.3-858c2de(@babel/core@7.0.1)(@types/babel__core@7.20.5)(prettier@3.3.3)(rollup@4.40.2)'
+        specifier: npm:@samual/rollup-config@0.1.3-59d3c2c
+        version: '@samual/rollup-config@0.1.3-59d3c2c(@types/babel__core@7.20.5)(prettier@3.3.3)(rollup@4.40.2)'
       '@total-typescript/ts-reset':
         specifier: ^0.6.1
         version: 0.6.1
@@ -554,15 +554,6 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/plugin-node-resolve@15.3.1':
-    resolution: {integrity: sha512-tgg6b91pAybXHJQMAAwW9VuWBO6Thi+q7BCNARLwSqlmsHz0XYURtGvh/AuwSADXSI4h/2uHbs7s4FzlZDGSGA==}
-    engines: {node: '>=14.0.0'}
-    peerDependencies:
-      rollup: ^2.78.0||^3.0.0||^4.0.0
-    peerDependenciesMeta:
-      rollup:
-        optional: true
-
   '@rollup/plugin-node-resolve@16.0.1':
     resolution: {integrity: sha512-tk5YCxJWIG81umIvNkSod2qK5KyQW19qcBF/B78n1bjtOON6gzKoVeSzAE8yHCZEDmqkHKkxplExA8KzdJLJpA==}
     engines: {node: '>=14.0.0'}
@@ -703,13 +694,9 @@ packages:
     resolution: {integrity: sha512-+68V7PoM0hc8LvPBmJMNcQfoKni81zQ8SraOtA14juqEkr4j4XcjkfvQM4cnESs9+bKPhmH+X28hGN9NavXESg==}
     engines: {node: ^20.10 || ^22 || >=24}
 
-  '@samual/lib@0.13.0':
-    resolution: {integrity: sha512-5uUTQaWsuK0110a0voLpiHn4S+fkGd9s2EkKFg6JGfAP8m9UFmMf55wqw5ycypjhHqLgn6sdZDSKCyeQeVEbdA==}
-    engines: {node: ^18.20 || ^20.10 || >=22}
-
-  '@samual/rollup-config@0.1.3-858c2de':
-    resolution: {integrity: sha512-QwMk8abk5Zx29fM92CdK7/4YU/25+lDAe6EZuInFwn8kKVMINDW+LyI5GfsWlsAEXGXWUzazSyafM9f3aXkulw==}
-    engines: {node: ^18.20 || ^20.10 || >=22}
+  '@samual/rollup-config@0.1.3-59d3c2c':
+    resolution: {integrity: sha512-v0oZi12rAVatD5wJFq0sDs4WEdmLjqdIfRDVmc9Ph7Z6VBa0+WSw3v8CiiCIBb/6mfVTpat4JoERrx5yABJnKg==}
+    engines: {node: ^20.10 || >=22}
 
   '@samual/types@0.0.2-23ffc7f':
     resolution: {integrity: sha512-6vqdhFUB2mcW+E2S+OdLLXuBZeg7+GL6ocAq4XqD7OiTG24MOnvFpiTDk2XxkBgAYHmVqfX/tABfgYAros1a3w==}
@@ -757,15 +744,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  babel-plugin-here@1.0.2:
-    resolution: {integrity: sha512-t45FblS+jfHZ8HM8mHAloUUgQfzoyqMtExNIJH+7zyDytMfu/CP9IOCnRQeem1C3tBeEUq6uU2aOmNXYS293bA==}
-
   babel-plugin-here@1.0.3-0e10245:
     resolution: {integrity: sha512-DW69Pq2Kzjbq2h9L18w/33Z1R0YmsKeY3FJhfw8a92G6gEOKSclOQW8doVLKDcmSedes80Bf3jmZoal40+n6Ww==}
-
-  babel-plugin-vitest@0.0.0:
-    resolution: {integrity: sha512-Sd319TUmXTYpw13V12e1hzdJSuMeXAkHRru7HI4SWyMi+J+xfhVGEN+Uxd9Hi3j3dSrIv0xdYvm78uKf6RpThQ==}
-    engines: {node: ^18 || >=20}
 
   babel-plugin-vitest@0.0.1-7dc1dde:
     resolution: {integrity: sha512-pBrCvAEddVcZVmD3jBpuNqczX04gvIFVkG1s4kjIUmt0fYhG+feL7k+aXFpAmugMo9aG1lXrgwpjFWj3oh+1qQ==}
@@ -1655,16 +1635,6 @@ snapshots:
     optionalDependencies:
       rollup: 4.40.2
 
-  '@rollup/plugin-node-resolve@15.3.1(rollup@4.40.2)':
-    dependencies:
-      '@rollup/pluginutils': 5.1.4(rollup@4.40.2)
-      '@types/resolve': 1.20.2
-      deepmerge: 4.3.1
-      is-module: 1.0.0
-      resolve: 1.22.10
-    optionalDependencies:
-      rollup: 4.40.2
-
   '@rollup/plugin-node-resolve@16.0.1(rollup@4.40.2)':
     dependencies:
       '@rollup/pluginutils': 5.1.4(rollup@4.40.2)
@@ -1763,23 +1733,23 @@ snapshots:
     dependencies:
       '@samual/types': 0.0.2-23ffc7f
 
-  '@samual/lib@0.13.0': {}
-
-  '@samual/rollup-config@0.1.3-858c2de(@babel/core@7.0.1)(@types/babel__core@7.20.5)(prettier@3.3.3)(rollup@4.40.2)':
+  '@samual/rollup-config@0.1.3-59d3c2c(@types/babel__core@7.20.5)(prettier@3.3.3)(rollup@4.40.2)':
     dependencies:
+      '@babel/core': 7.0.1
+      '@babel/plugin-syntax-typescript': 7.27.1(@babel/core@7.0.1)
       '@babel/preset-env': 7.0.0(@babel/core@7.0.1)
       '@babel/preset-typescript': 7.0.0(@babel/core@7.0.1)
       '@rollup/plugin-babel': 6.0.4(@babel/core@7.0.1)(@types/babel__core@7.20.5)(rollup@4.40.2)
       '@rollup/plugin-json': 6.0.1(rollup@4.40.2)
-      '@rollup/plugin-node-resolve': 15.3.1(rollup@4.40.2)
+      '@rollup/plugin-node-resolve': 16.0.1(rollup@4.40.2)
       '@rollup/plugin-terser': 0.4.4(rollup@4.40.2)
-      '@samual/lib': 0.13.0
-      babel-plugin-here: 1.0.2
-      babel-plugin-vitest: 0.0.0
+      '@samual/assert': 0.0.1-fc7f76d
+      '@samual/types': 0.0.2-23ffc7f
+      babel-plugin-here: 1.0.3-0e10245
+      babel-plugin-vitest: 0.0.1-7dc1dde
       defu: 6.0.1(patch_hash=1780f4e4f74b651ece75ec841000d9c155607e01b328efc91c4f39fb5f1c3e7c)
       rollup-plugin-prettier: 4.0.0(prettier@3.3.3)(rollup@4.40.2)
     transitivePeerDependencies:
-      - '@babel/core'
       - '@types/babel__core'
       - prettier
       - rollup
@@ -1830,20 +1800,11 @@ snapshots:
 
   acorn@8.14.0: {}
 
-  babel-plugin-here@1.0.2:
-    dependencies:
-      '@babel/types': 7.28.5
-      '@samual/lib': 0.13.0
-
   babel-plugin-here@1.0.3-0e10245:
     dependencies:
       '@babel/types': 7.28.5
       '@samual/assert': 0.0.1-fc7f76d
       '@types/babel__core': 7.20.5
-
-  babel-plugin-vitest@0.0.0:
-    dependencies:
-      '@babel/types': 7.28.5
 
   babel-plugin-vitest@0.0.1-7dc1dde:
     dependencies:
