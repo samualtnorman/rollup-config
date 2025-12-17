@@ -29,8 +29,9 @@
 		"@rollup/plugin-json": "^6.0.0",
 		"@rollup/plugin-node-resolve": "^16.0.1",
 		"@rollup/plugin-terser": "^0.4.4",
-		"@samual/lib": "0.13.1-4031e7a",
-		"babel-plugin-here": "1.0.3-ac850f7",
+		"@samual/assert": "0.0.1-fc7f76d",
+		"@samual/types": "0.0.2-23ffc7f",
+		"babel-plugin-here": "1.0.3-0e10245",
 		"babel-plugin-vitest": "0.0.1-7dc1dde",
 		"defu": "^6.0.0",
 		"rollup-plugin-prettier": "^4.0.0"

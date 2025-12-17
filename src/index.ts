@@ -6,12 +6,13 @@ import { babel, type RollupBabelInputPluginOptions } from "@rollup/plugin-babel"
 import json from "@rollup/plugin-json"
 import { nodeResolve } from "@rollup/plugin-node-resolve"
 import terser, { type Options as TerserOptions } from "@rollup/plugin-terser"
-import type { LaxPartial } from "@samual/lib"
-import { ensure } from "@samual/lib/assert"
-import { findFiles } from "@samual/lib/findFiles"
+import { expect } from "@samual/assert"
+import type { LaxPartial } from "@samual/types"
 import { babelPluginHere } from "babel-plugin-here"
 import { babelPluginVitest } from "babel-plugin-vitest"
 import { defu } from "defu"
+import type { Dirent } from "fs"
+import { readdir as readFolder } from "fs/promises"
 import { cpus } from "os"
 import * as Path from "path"
 import type { RollupOptions } from "rollup"
@@ -80,6 +81,8 @@ type Options = LaxPartial<{
 	experimental: LaxPartial<{ noSideEffects: boolean }>
 }>
 
+const getDirentParentPath = (dirent: Dirent): string => (dirent as any).parentPath ?? dirent.path
+
 /**
  * Construct a {@linkcode RollupOptions} object.
  *
@@ -122,7 +125,9 @@ export const rollupConfig = async ({
 }: Options = {}): Promise<RollupOptions> => defu(rollupOptions, {
 	external: source => !(Path.isAbsolute(source) || source.startsWith(".")),
 	input: Object.fromEntries(
-		(await findFiles(sourcePath))
+		(await readFolder(sourcePath, { withFileTypes: true, recursive: true }))
+			.filter(dirent => dirent.isFile())
+			.map(dirent => Path.join(getDirentParentPath(dirent), dirent.name))
 			.filter(path =>
 				(path.endsWith(".js") && !path.endsWith(".test.js")) ||
 				(path.endsWith(".ts") && !path.endsWith(".d.ts") && !path.endsWith(".test.ts"))
@@ -153,7 +158,7 @@ export const rollupConfig = async ({
 		experimental?.noSideEffects && {
 			name: `no-side-effects`,
 			async renderChunk(code) {
-				const ast = ensure(await parseAsync(code, { plugins: [ babelPluginSyntaxTypescript ] }))
+				const ast = expect(await parseAsync(code, { plugins: [ babelPluginSyntaxTypescript ] }))
 				const indexes: number[] = []
 
 				traverse(ast, {
