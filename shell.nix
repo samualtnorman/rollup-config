@@ -4,8 +4,17 @@ let fetchNixpkgs =
   { rev, sha256 ? "" }: import (fetchFromGitHub { owner = "NixOS"; repo = "nixpkgs"; inherit rev sha256; }) {}; in
 
 let inherit (fetchNixpkgs {
-  rev = "5b35d248e9206c1f3baf8de6a7683fee126364aa"; # 24.11 2025/03/11
-  sha256 = "NTtKOTLQv6dPfRe00OGSywg37A1FYqldS6xiNmqBUYc=";
-}) nodejs_22 pnpm_10; in
+  rev = "1cd347bf3355fce6c64ab37d3967b4a2cb4b878c"; # 25.11 2026/01/27
+  sha256 = "Mjx6p96Pkefks3+aA+72lu1xVehb6mv2yTUUqmSet6Q=";
+}) nodejs_24 pnpm_10; in
 
-mkShellNoCC { packages = [ cacert git nodejs_22 pnpm_10 ]; }
+mkShellNoCC {
+  packages = [
+    cacert git nodejs_24
+    (pnpm_10.override {
+      nodejs = nodejs_24;
+      version = "10.28.2";
+      hash = "sha256-r6mbC0s9EcHa0rRy+TGK4seGc4KXSd7VJ/ifCQcUeac=";
+    })
+  ];
+}
