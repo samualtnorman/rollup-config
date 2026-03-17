@@ -51,10 +51,5 @@
 		"node": "^20.10 || ^22 || >=24",
 		"pnpm": "^10"
 	},
-	"private": true,
-	"pnpm": {
-		"patchedDependencies": {
-			"defu": "patches/defu.patch"
-		}
-	}
+	"private": true
 }
