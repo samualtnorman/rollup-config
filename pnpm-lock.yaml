@@ -5,6 +5,9 @@ settings:
   excludeLinksFromLockfile: false
 
 patchedDependencies:
+  '@types/node':
+    hash: 82ebdf1a5fecbf7b51baab69bd18da1efa9bf36723ed358b57a900f6bb12aa86
+    path: patches/@types__node.patch
   defu:
     hash: 1780f4e4f74b651ece75ec841000d9c155607e01b328efc91c4f39fb5f1c3e7c
     path: patches/defu.patch
@@ -70,7 +73,7 @@ importers:
         version: 7.10.0
       '@types/node':
         specifier: ~20.17.58
-        version: 20.17.58
+        version: 20.17.58(patch_hash=82ebdf1a5fecbf7b51baab69bd18da1efa9bf36723ed358b57a900f6bb12aa86)
       '@types/semver':
         specifier: ^7.7.1
         version: 7.7.1
@@ -1907,7 +1910,7 @@ snapshots:
 
   '@types/estree@1.0.8': {}
 
-  '@types/node@20.17.58':
+  '@types/node@20.17.58(patch_hash=82ebdf1a5fecbf7b51baab69bd18da1efa9bf36723ed358b57a900f6bb12aa86)':
     dependencies:
       undici-types: 6.19.8
 

@@ -1,0 +1,20 @@
+diff --git a/fs.d.ts b/fs.d.ts
+index a198fdda7026aa56765b363d7d4cd49e71405563..9147ae3063e684bad9a09de4e2d341970bc825ee 100644
+--- a/fs.d.ts
++++ b/fs.d.ts
+@@ -244,13 +244,13 @@ declare module "fs" {
+          * The base path that this `fs.Dirent` object refers to.
+          * @since v20.12.0
+          */
+-        parentPath: string;
++        parentPath?: string;
+         /**
+          * Alias for `dirent.parentPath`.
+          * @since v20.1.0
+          * @deprecated Since v20.12.0
+          */
+-        path: string;
++        path?: string;
+     }
+     /**
+      * A class representing a directory stream.
