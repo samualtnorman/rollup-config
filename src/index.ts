@@ -78,7 +78,7 @@ type Options = LaxPartial<{
 	 */
 	preserveModules: boolean
 
-	experimental: LaxPartial<{ noSideEffects: boolean }>
+	experimental: LaxPartial<{ noSideEffects: boolean, disablePrettier: boolean }>
 }>
 
 const getDirentParentPath = (dirent: Dirent): string => dirent.parentPath ?? dirent.path
@@ -181,7 +181,7 @@ export const rollupConfig = async ({
 				return code
 			}
 		},
-		prettier(defu(prettierOptions, {
+		experimental?.disablePrettier ? undefined : prettier(defu(prettierOptions, {
 			parser: "espree",
 			useTabs: true,
 			tabWidth: 4,
