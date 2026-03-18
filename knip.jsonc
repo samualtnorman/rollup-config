@@ -1,0 +1,5 @@
+{
+	"ignoreDependencies": [
+		"eslint-plugin-you-dont-need-lodash-underscore"
+	]
+}
