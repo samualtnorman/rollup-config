@@ -2,6 +2,6 @@
 set -ex
 rm -rf dist
 ./rollup.config.js
-scripts/emit-types.sh
+scripts/emit-dts.sh
 scripts/emit-package-json.js
 cp LICENSE README.md dist
