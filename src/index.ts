@@ -81,6 +81,7 @@ type Options = LaxPartial<{
 	experimental: LaxPartial<{ noSideEffects: boolean, disablePrettier: boolean }>
 }>
 
+// eslint-disable-next-line @typescript-eslint/no-deprecated
 const getDirentParentPath = (dirent: Dirent): string => expect(dirent.parentPath ?? dirent.path)
 
 /**
@@ -115,7 +116,9 @@ const getDirentParentPath = (dirent: Dirent): string => expect(dirent.parentPath
  */
 export const rollupConfig = async ({
 	sourcePath = "src",
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	outPath = "dist",
+	// eslint-disable-next-line @typescript-eslint/no-deprecated
 	preserveModules = false,
 	rollupOptions,
 	babelOptions,
