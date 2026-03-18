@@ -150,7 +150,7 @@ export const rollupConfig = async ({
 		} satisfies RollupBabelInputPluginOptions)),
 		nodeResolve({ extensions: [ ".ts" ] }),
 		terser(defu(terserOptions, {
-			compress: { passes: Infinity, unsafe: true, sequences: false },
+			compress: { passes: Infinity, unsafe: true, sequences: false, keep_infinity: true },
 			maxWorkers: Math.floor(cpus().length / 2),
 			mangle: false,
 			ecma: 2020
