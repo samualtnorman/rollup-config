@@ -10,6 +10,9 @@
 		"target": "ES2022",
 		"declaration": true,
 		"emitDeclarationOnly": true,
-		"outDir": "../dist"
+		"outDir": "../dist",
+		"isolatedModules": true,
+		"isolatedDeclarations": true,
+		"checkJs": false
 	}
 }
